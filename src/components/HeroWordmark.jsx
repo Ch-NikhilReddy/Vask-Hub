@@ -9,6 +9,8 @@ export default function HeroWordmark() {
   const vaskRef = useRef(null);
   const hubRef = useRef(null);
   const ropeRef = useRef(null);
+  const hubMeasureRef = useRef(null);
+  const hubMeasureHURef = useRef(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -17,7 +19,9 @@ export default function HeroWordmark() {
     const rope = ropeRef.current;
     const ropePath = rope?.querySelector("path");
     const tiePath = rope?.querySelector(".hero-wordmark-tie");
-    if (!stage || !vask || !hub || !rope || !ropePath || !tiePath) return undefined;
+    const hubMeasure = hubMeasureRef.current;
+    const hubMeasureHU = hubMeasureHURef.current;
+    if (!stage || !vask || !hub || !rope || !ropePath || !tiePath || !hubMeasure || !hubMeasureHU) return undefined;
 
     let frameId;
     let startedAt = performance.now();
@@ -29,6 +33,11 @@ export default function HeroWordmark() {
     let mouseVelocity = 0;
     let hubX = 0;
     let hubVelocity = 0;
+    let ropeAttachX = 0;
+    let ropeAttachY = 0;
+    let ropeLetterH = 0;
+    let ropeLetterU = 0;
+    let ropeLetterB = 0;
     let layoutFrame;
 
     const setWord = (element, x, y, rotation, scaleY = 1) => {
@@ -42,6 +51,18 @@ export default function HeroWordmark() {
       viewportHeight = window.innerHeight;
       stageRect = stage.getBoundingClientRect();
       rope.setAttribute("viewBox", `0 0 ${window.innerWidth} ${viewportHeight}`);
+      // Measure character widths for rope tie positions
+      const hubRect = hub.getBoundingClientRect();
+      const hWidth = hubMeasure.getBoundingClientRect().width;
+      const huWidth = hubMeasureHU.getBoundingClientRect().width;
+      const uWidth = huWidth - hWidth;
+      ropeAttachX = hubRect.left + hubRect.width / 2;
+      ropeAttachY = hubRect.top;
+      // Calculate center of each letter
+      const bWidth = hubRect.width - huWidth;
+      ropeLetterH = hubRect.left + hWidth / 2;
+      ropeLetterU = hubRect.left + hWidth + uWidth / 2;
+      ropeLetterB = hubRect.left + huWidth + bWidth / 2;
     };
 
     const onResize = () => {
@@ -63,19 +84,33 @@ export default function HeroWordmark() {
     };
 
     const renderRope = (elapsed, sway) => {
-      const hubRect = hub.getBoundingClientRect();
-      const anchorX = hubRect.left + hubRect.width / 2;
-      const anchorY = hubRect.top + 2;
-      const controlX = anchorX + sway * 1.8;
-      const controlY = Math.max(0, anchorY * 0.45);
-      rope.style.opacity = elapsed < 4.9 ? "1" : "0";
-      ropePath.setAttribute("d", `M ${anchorX.toFixed(1)} 0 Q ${controlX.toFixed(1)} ${controlY.toFixed(1)} ${anchorX.toFixed(1)} ${(anchorY + 5).toFixed(1)}`);
-      tiePath.setAttribute(
-        "d",
-        `M ${(anchorX - 13).toFixed(1)} ${(anchorY + 3).toFixed(1)}
-         C ${(anchorX - 15).toFixed(1)} ${(anchorY + 15).toFixed(1)}, ${(anchorX - 7).toFixed(1)} ${(anchorY + 21).toFixed(1)}, ${anchorX.toFixed(1)} ${(anchorY + 13).toFixed(1)}
-         C ${(anchorX + 7).toFixed(1)} ${(anchorY + 21).toFixed(1)}, ${(anchorX + 15).toFixed(1)} ${(anchorY + 15).toFixed(1)}, ${(anchorX + 13).toFixed(1)} ${(anchorY + 3).toFixed(1)}`
-      );
+      const wordCenterX = ropeAttachX + hubX;
+      const letterHx = ropeLetterH + hubX;
+      const letterUx = ropeLetterU + hubX;
+      const letterBx = ropeLetterB + hubX;
+      const letterTopY = ropeAttachY + 2;
+      const controlX = wordCenterX + sway * 1.8;
+      const controlY = Math.max(0, letterTopY * 0.45);
+      rope.style.opacity = elapsed < 7.5 ? "1" : "0";
+
+      // Main rope from viewport top to word center
+      const mainRope = `M ${wordCenterX.toFixed(1)} 0 Q ${controlX.toFixed(1)} ${controlY.toFixed(1)} ${wordCenterX.toFixed(1)} ${(letterTopY - 16).toFixed(1)}`;
+
+      // Horizontal cross-bar across all three letters
+      const crossBar = `M ${letterHx.toFixed(1)} ${letterTopY.toFixed(1)} L ${letterBx.toFixed(1)} ${letterTopY.toFixed(1)}`;
+
+      // Short vertical ties from cross-bar down to each letter's top
+      const tieH = `M ${letterHx.toFixed(1)} ${(letterTopY - 2).toFixed(1)} L ${letterHx.toFixed(1)} ${(letterTopY + 4).toFixed(1)}`;
+      const tieU = `M ${letterUx.toFixed(1)} ${(letterTopY - 2).toFixed(1)} L ${letterUx.toFixed(1)} ${(letterTopY + 4).toFixed(1)}`;
+      const tieB = `M ${letterBx.toFixed(1)} ${(letterTopY - 2).toFixed(1)} L ${letterBx.toFixed(1)} ${(letterTopY + 4).toFixed(1)}`;
+
+      // Small knot loops at each tie point
+      const kH = `M ${(letterHx - 2.5).toFixed(1)} ${letterTopY.toFixed(1)} C ${(letterHx - 3.5).toFixed(1)} ${(letterTopY - 4).toFixed(1)}, ${(letterHx + 3.5).toFixed(1)} ${(letterTopY - 4).toFixed(1)}, ${(letterHx + 2.5).toFixed(1)} ${letterTopY.toFixed(1)}`;
+      const kU = `M ${(letterUx - 2.5).toFixed(1)} ${letterTopY.toFixed(1)} C ${(letterUx - 3.5).toFixed(1)} ${(letterTopY - 4).toFixed(1)}, ${(letterUx + 3.5).toFixed(1)} ${(letterTopY - 4).toFixed(1)}, ${(letterUx + 2.5).toFixed(1)} ${letterTopY.toFixed(1)}`;
+      const kB = `M ${(letterBx - 2.5).toFixed(1)} ${letterTopY.toFixed(1)} C ${(letterBx - 3.5).toFixed(1)} ${(letterTopY - 4).toFixed(1)}, ${(letterBx + 3.5).toFixed(1)} ${(letterTopY - 4).toFixed(1)}, ${(letterBx + 2.5).toFixed(1)} ${letterTopY.toFixed(1)}`;
+
+      ropePath.setAttribute("d", mainRope);
+      tiePath.setAttribute("d", [crossBar, tieH, tieU, tieB, kH, kU, kB].join(" "));
       rope.style.setProperty("--rope-angle", `${clamp(sway * 0.12, -4, 4)}deg`);
     };
 
@@ -156,6 +191,17 @@ export default function HeroWordmark() {
       <div className="hero-wordmark-line">
         <span ref={vaskRef} className="hero-word hero-word--vask">VASK</span>
         <span ref={hubRef} className="hero-word hero-word--hub">HUB</span>
+        {/* Hidden span to measure the "H" character for rope attachment */}
+        <span
+          ref={hubMeasureRef}
+          className="hero-word hero-word--hub hero-word--measure"
+          aria-hidden="true"
+        >H</span>
+        <span
+          ref={hubMeasureHURef}
+          className="hero-word hero-word--hub hero-word--measure"
+          aria-hidden="true"
+        >HU</span>
       </div>
     </div>
   );

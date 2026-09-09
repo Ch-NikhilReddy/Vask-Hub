@@ -243,6 +243,11 @@ input, select, textarea { font: inherit; }
   will-change: transform;
 }
 .hero-word--hub { color: var(--accent); }
+.hero-word--measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
 .hero-wordmark-rope {
   position: fixed;
   inset: 0;
