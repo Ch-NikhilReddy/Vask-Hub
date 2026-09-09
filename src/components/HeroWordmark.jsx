@@ -9,6 +9,7 @@ export default function HeroWordmark() {
   const vaskRef = useRef(null);
   const hubRef = useRef(null);
   const ropeRef = useRef(null);
+  const impactRef = useRef(null);
   const hubMeasureRef = useRef(null);
   const hubMeasureHURef = useRef(null);
 
@@ -17,11 +18,12 @@ export default function HeroWordmark() {
     const vask = vaskRef.current;
     const hub = hubRef.current;
     const rope = ropeRef.current;
+    const impactLayer = impactRef.current;
     const ropePath = rope?.querySelector("path");
     const tiePath = rope?.querySelector(".hero-wordmark-tie");
     const hubMeasure = hubMeasureRef.current;
     const hubMeasureHU = hubMeasureHURef.current;
-    if (!stage || !vask || !hub || !rope || !ropePath || !tiePath || !hubMeasure || !hubMeasureHU) return undefined;
+    if (!stage || !vask || !hub || !rope || !ropePath || !tiePath || !impactLayer || !hubMeasure || !hubMeasureHU) return undefined;
 
     let frameId;
     let startedAt = performance.now();
@@ -39,6 +41,9 @@ export default function HeroWordmark() {
     let ropeLetterU = 0;
     let ropeLetterB = 0;
     let layoutFrame;
+    let vaskImpactCreated = false;
+    let hubImpactCreated = false;
+    let impactCleanupTimer;
 
     const setWord = (element, x, y, rotation, scaleY = 1) => {
       element.style.setProperty("--word-x", `${x}px`);
@@ -81,6 +86,46 @@ export default function HeroWordmark() {
       setWord(vask, 0, 0, 0, 1);
       setWord(hub, 0, 0, 0, 1);
       rope.style.opacity = "0";
+    };
+
+    const createImpact = (element) => {
+      const stageRect = stage.getBoundingClientRect();
+      const elementRect = element.getBoundingClientRect();
+      const originX = elementRect.left - stageRect.left + elementRect.width / 2;
+      const originY = elementRect.bottom - stageRect.top - 3;
+      const fragmentCount = 24;
+
+      impactLayer.style.setProperty("--impact-x", `${originX}px`);
+      impactLayer.style.setProperty("--impact-y", `${originY}px`);
+      impactLayer.innerHTML = '<span class="wordmark-impact-ring" aria-hidden="true"></span><span class="wordmark-impact-flash" aria-hidden="true"></span>';
+
+      for (let index = 0; index < fragmentCount; index += 1) {
+        const particle = document.createElement("span");
+        const angle = Math.PI * (0.08 + Math.random() * 0.84);
+        const distance = 38 + Math.random() * 150;
+        const size = 3 + Math.random() * 7;
+        const duration = 0.95 + Math.random() * 0.75;
+        const delay = Math.random() * 0.08;
+        const horizontal = Math.cos(angle) * distance * (Math.random() > 0.5 ? 1 : -1);
+        const vertical = -Math.sin(angle) * distance * (0.55 + Math.random() * 0.55);
+        const hitsScreen = index % 5 === 0;
+
+        particle.className = `wordmark-impact-particle${hitsScreen ? " wordmark-impact-particle--screen" : ""}`;
+        particle.setAttribute("aria-hidden", "true");
+        particle.style.setProperty("--particle-x", `${horizontal}px`);
+        particle.style.setProperty("--particle-y", `${vertical}px`);
+        particle.style.setProperty("--screen-x", `${horizontal * (1.25 + Math.random() * 0.45)}px`);
+        particle.style.setProperty("--screen-y", `${vertical * (0.7 + Math.random() * 0.35)}px`);
+        particle.style.setProperty("--particle-size", `${size}px`);
+        particle.style.setProperty("--particle-duration", `${duration}s`);
+        particle.style.setProperty("--particle-delay", `${delay}s`);
+        particle.style.setProperty("--particle-rotate", `${-140 + Math.random() * 280}deg`);
+        impactLayer.appendChild(particle);
+      }
+
+      impactCleanupTimer = window.setTimeout(() => {
+        impactLayer.innerHTML = "";
+      }, 3600);
     };
 
     const renderRope = (elapsed, sway) => {
@@ -126,6 +171,10 @@ export default function HeroWordmark() {
         const impact = progress > 0.82 ? Math.sin((progress - 0.82) * 32) * (1 - progress) * 4 : 0;
         setWord(vask, 0, startY * (1 - fall) + impact, impact * 0.35, 1 - Math.abs(impact) * 0.008);
       } else {
+        if (!vaskImpactCreated) {
+          vaskImpactCreated = true;
+          createImpact(vask);
+        }
         const impactTime = elapsed - 1.3;
         const impact = Math.sin(impactTime * 34) * Math.exp(-impactTime * 7);
         setWord(vask, impact * 0.6, impact * 0.8, impact * 0.12, 1 - Math.abs(impact) * 0.015);
@@ -156,6 +205,10 @@ export default function HeroWordmark() {
         }
 
         const y = elapsed < 2.75 ? startY * (1 - descent) : hangingY + releasedY;
+        if (elapsed >= 2.75 && !hubImpactCreated) {
+          hubImpactCreated = true;
+          createImpact(hub);
+        }
         const rotation = clamp(hubX * 0.18 + hubVelocity * 0.1, -5, 5);
         const squash = elapsed >= 5.05 ? 1 - Math.sin((elapsed - 5.05) * 36) * Math.exp(-(elapsed - 5.05) * 8) * 0.018 : 1;
         setWord(hub, hubX, y, rotation, squash);
@@ -177,6 +230,8 @@ export default function HeroWordmark() {
     return () => {
       cancelAnimationFrame(frameId);
       cancelAnimationFrame(layoutFrame);
+      window.clearTimeout(impactCleanupTimer);
+      impactLayer.innerHTML = "";
       window.removeEventListener("resize", onResize);
       stage.removeEventListener("pointermove", onPointerMove);
     };
@@ -188,6 +243,7 @@ export default function HeroWordmark() {
         <path />
         <path className="hero-wordmark-tie" />
       </svg>
+      <div ref={impactRef} className="wordmark-impact" aria-hidden="true" />
       <div className="hero-wordmark-line">
         <span ref={vaskRef} className="hero-word hero-word--vask">VASK</span>
         <span ref={hubRef} className="hero-word hero-word--hub">HUB</span>

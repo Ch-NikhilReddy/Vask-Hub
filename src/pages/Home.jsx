@@ -5,6 +5,7 @@ import { usePageMeta } from "../lib/usePageMeta";
 import { fetchServices } from "../lib/api";
 import { seedServices, values, steps, stats, SITE } from "../data/content";
 import ServiceCard from "../components/ServiceCard";
+import CylindricalCarousel from "../components/CylindricalCarousel";
 import ScrollReveal from "../components/ScrollReveal";
 import TextReveal from "../components/TextReveal";
 import TextFall from "../components/TextFall";
@@ -330,11 +331,13 @@ export default function Home() {
               </p>
             </ScrollReveal>
           </div>
-          <div className="service-grid">
+          <CylindricalCarousel>
             {services.map((s, i) => (
-              <ServiceCard key={s.slug} service={s} index={i} />
+              <div className="cyl-card" key={s.slug}>
+                <ServiceCard service={s} index={i} />
+              </div>
             ))}
-          </div>
+          </CylindricalCarousel>
         </div>
       </section>
 

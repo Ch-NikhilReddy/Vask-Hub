@@ -270,6 +270,81 @@ input, select, textarea { font: inherit; }
   vector-effect: non-scaling-stroke;
 }
 .hero-wordmark-rope .hero-wordmark-tie { stroke-width: 3; }
+.wordmark-impact {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.wordmark-impact-ring,
+.wordmark-impact-flash,
+.wordmark-impact-particle {
+  position: absolute;
+  left: var(--impact-x);
+  top: var(--impact-y);
+  pointer-events: none;
+}
+.wordmark-impact-ring {
+  width: 18px;
+  height: 7px;
+  margin: -3px 0 0 -9px;
+  border: 2px solid rgba(245, 158, 11, 0.85);
+  border-radius: 50%;
+  animation: wordmarkImpactRing 0.55s var(--ease-out) forwards;
+}
+.wordmark-impact-flash {
+  width: 9px;
+  height: 9px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--on-ink);
+  box-shadow: 0 0 16px 5px rgba(245, 158, 11, 0.75);
+  animation: wordmarkImpactFlash 0.3s ease-out forwards;
+}
+.wordmark-impact-particle {
+  width: var(--particle-size);
+  height: calc(var(--particle-size) * 0.72);
+  margin: calc(var(--particle-size) * -0.5) 0 0 calc(var(--particle-size) * -0.5);
+  border-radius: 45% 55% 35% 65%;
+  background: var(--particle-color, #d6a15a);
+  box-shadow: 0 1px 2px rgba(12, 10, 9, 0.45);
+  transform-origin: center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation: wordmarkImpactParticle var(--particle-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--particle-delay) both;
+}
+.wordmark-impact-particle:nth-child(3n) { --particle-color: #f0c477; }
+.wordmark-impact-particle:nth-child(3n + 1) { --particle-color: #9b6a38; }
+.wordmark-impact-particle--screen {
+  z-index: 2;
+  width: calc(var(--particle-size) * 1.35);
+  height: calc(var(--particle-size) * 0.95);
+  filter: brightness(1.25) drop-shadow(0 2px 3px rgba(12, 10, 9, 0.5));
+  animation-name: wordmarkScreenHit;
+  animation-duration: 2.6s;
+}
+@keyframes wordmarkImpactRing {
+  from { opacity: 0.9; transform: scale(0.5); }
+  to { opacity: 0; transform: translateY(3px) scale(5, 1.8); }
+}
+@keyframes wordmarkImpactFlash {
+  from { opacity: 0.9; transform: scale(0.7); }
+  to { opacity: 0; transform: scale(3.2); }
+}
+@keyframes wordmarkImpactParticle {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(0.35); }
+  12% { opacity: 1; transform: translate3d(calc(var(--particle-x) * 0.35), calc(var(--particle-y) * 0.35), 0) rotate(calc(var(--particle-rotate) * 0.35)) scale(1); }
+  68% { opacity: 1; transform: translate3d(var(--particle-x), calc(var(--particle-y) + 12px), 0) rotate(var(--particle-rotate)) scale(0.9); }
+  100% { opacity: 0; transform: translate3d(calc(var(--particle-x) * 1.12), calc(var(--particle-y) + 125px), 0) rotate(calc(var(--particle-rotate) * 1.5)) scale(0.45); }
+}
+@keyframes wordmarkScreenHit {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(0.25); }
+  22% { opacity: 1; transform: translate3d(calc(var(--screen-x) * 0.35), calc(var(--screen-y) * 0.35), 0) rotate(calc(var(--particle-rotate) * 0.4)) scale(0.9); }
+  42% { opacity: 1; transform: translate3d(calc(var(--screen-x) * 0.78), calc(var(--screen-y) * 0.78), 0) rotate(var(--particle-rotate)) scale(1.8); }
+  56% { opacity: 1; transform: translate3d(var(--screen-x), var(--screen-y), 0) rotate(calc(var(--particle-rotate) * 1.2)) scale(2.5); }
+  68% { opacity: 0.9; transform: translate3d(var(--screen-x), var(--screen-y), 0) rotate(calc(var(--particle-rotate) * 1.35)) scale(1.5); }
+  100% { opacity: 0; transform: translate3d(calc(var(--screen-x) * 1.04), calc(var(--screen-y) + 82px), 0) rotate(calc(var(--particle-rotate) * 1.8)) scale(0.5); }
+}
 .hero h1 {
   font-size: clamp(3rem, 7vw, 5.5rem);
   line-height: 0.96;
@@ -426,6 +501,103 @@ input, select, textarea { font: inherit; }
 .card-link svg { width: 16px; height: 16px; transition: transform 0.18s ease; }
 .service-card:hover .card-link svg { transform: translateX(4px); }
 .card-link:hover { color: var(--accent-deep); }
+
+/* ============================================================
+   Cylindrical 3D card carousel
+   Cards are wrapped around an invisible vertical cylinder and
+   rotate together as the user scrolls. The cyl-card wrapper is
+   what moves in 3D — the card inside is untouched.
+   ============================================================ */
+.cyl {
+  position: relative;
+  height: 1100px;
+  perspective: 1200px;
+  overflow: clip;
+}
+.cyl-stage {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  height: 520px;
+  transform-style: preserve-3d;
+}
+.cyl-cylinder {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.cyl-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(420px, 88vw);
+  margin-left: calc(min(420px, 88vw) / -2);
+  opacity: 0; /* revealed by the carousel tick; avoids a stacked flash */
+  will-change: transform, opacity, filter;
+  transform: none;
+  backface-visibility: hidden; /* hides mirrored back faces for a clean cylinder */
+}
+.cyl-card .service-card {
+  width: 100%;
+  margin: 0;
+}
+/* Front card gets a premium emphasis — without redesigning the card. */
+.cyl-card--active .service-card {
+  border-color: var(--accent-deep);
+  box-shadow: 0 30px 70px rgba(28, 25, 23, 0.18), 0 0 50px rgba(245, 158, 11, 0.1);
+}
+/* Side cards get subtle distinction */
+.cyl-card:not(.cyl-card--active):not(.cyl-card--back) .service-card {
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.08);
+}
+.cyl-card--back { pointer-events: none; }
+
+@media (max-width: 720px) {
+  .cyl { height: 960px; perspective: 800px; }
+  .cyl-stage { top: calc(var(--header-h) + 12px); height: 480px; }
+  .cyl-card {
+    width: min(340px, 86vw);
+    margin-left: calc(min(340px, 86vw) / -2);
+  }
+}
+
+/* Reduced motion: plain stacked layout, all content preserved. */
+@media (prefers-reduced-motion: reduce) {
+  .cyl {
+    position: static;
+    height: auto;
+    perspective: none;
+    overflow: visible;
+  }
+  .cyl-stage, .cyl-cylinder {
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    height: auto;
+    transform: none !important;
+    transform-style: flat;
+    will-change: auto;
+  }
+  .cyl-card {
+    position: static !important;
+    left: auto;
+    top: auto;
+    width: auto !important;
+    margin-bottom: 20px;
+    margin-left: 0;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    will-change: auto;
+  }
+  .cyl-card--active .service-card,
+  .cyl-card--back {
+    border-color: var(--line);
+    box-shadow: none;
+    pointer-events: auto;
+  }
+}
 
 /* ============================================================
    Value props — smooth hover
