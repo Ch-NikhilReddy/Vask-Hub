@@ -1,0 +1,48 @@
+/* ============================================================
+   VASK HUB — Design tokens
+   Palette: charcoal dark · warm paper · sunset amber
+   Type:    Bricolage Grotesque (display) · Inter (body)
+   ============================================================ */
+
+:root {
+  /* Color */
+  --ink: #1C1917;          /* warm charcoal                 */
+  --ink-soft: #292524;
+  --ink-deep: #0C0A09;     /* darkest — hero / footer       */
+  --bg: #FAF8F5;           /* warm linen                    */
+  --bg-soft: #F0EDE8;      /* soft section band             */
+  --card: #FFFFFF;
+  --line: #E2DDD4;         /* borders                       */
+
+  --accent: #F59E0B;       /* sunset amber                  */
+  --accent-deep: #D97706;
+  --accent-soft: #FEF3C7;  /* pale amber tint               */
+  --accent-ink: #422006;   /* text placed on amber          */
+
+  --muted: #6B6560;        /* secondary text                */
+  --on-ink: #F5F0EB;       /* text on dark sections         */
+  --on-ink-muted: #BFB5AA;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Shape & shadow */
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-1: 0 2px 10px rgba(28, 25, 23, 0.06);
+  --shadow-2: 0 16px 44px rgba(28, 25, 23, 0.12);
+  --shadow-volt: 0 12px 26px rgba(245, 158, 11, 0.3);
+
+  --header-h: 76px;
+  --container: 1160px;
+
+  /* Animation timing & easing */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cine: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-dramatic: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.18s;
+  --dur-med: 0.35s;
+  --dur-slow: 0.7s;
+}

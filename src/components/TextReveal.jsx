@@ -1,0 +1,102 @@
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+/**
+ * Smooth word-by-word text reveal — cinematic stagger.
+ *
+ * Props:
+ * - as: tag name (default "span")
+ * - children: text content (plain string)
+ * - className: additional classes
+ * - delay: delay before animation (ms)
+ * - stagger: time between each word (ms, default 35)
+ * - duration: per-word duration (ms, default 900)
+ * - y: vertical offset (default 40)
+ * - scrollTrigger: whether to use ScrollTrigger (default true)
+ * - start: ScrollTrigger start (default "top 85%")
+ */
+export default function TextReveal({
+  as: Tag = "span",
+  children,
+  className = "",
+  delay = 0,
+  stagger = 35,
+  duration = 900,
+  y = 40,
+  scrollTrigger = true,
+  start = "top 85%",
+  onComplete,
+}) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      el.classList.add("is-in");
+      return;
+    }
+
+    const textContent = el.textContent;
+    if (!textContent) return;
+
+    const words = textContent.split(/\s+/).filter(Boolean);
+    el.setAttribute("aria-label", textContent);
+    el.textContent = "";
+
+    const wordSpans = words.map((word) => {
+      const span = document.createElement("span");
+      span.className = "text-reveal-word";
+      span.textContent = word;
+      el.appendChild(span);
+      el.appendChild(document.createTextNode(" "));
+      return span;
+    });
+
+    gsap.set(wordSpans, { y, opacity: 0, rotationX: -15 });
+
+    const triggerConfig = scrollTrigger
+      ? {
+          scrollTrigger: {
+            trigger: el,
+            start,
+            toggleActions: "play none none none",
+          },
+        }
+      : {};
+
+    const tl = gsap.timeline(triggerConfig);
+
+    tl.to(wordSpans, {
+      y: 0,
+      opacity: 1,
+      rotationX: 0,
+      duration: duration / 1000,
+      stagger: stagger / 1000,
+      delay: delay / 1000,
+      ease: "power3.out",
+      onComplete: () => {
+        el.classList.add("is-in");
+        onComplete?.();
+      },
+    });
+
+    return () => {
+      tl.kill();
+      el.textContent = textContent;
+      el.removeAttribute("aria-label");
+    };
+  }, [delay, stagger, duration, y, scrollTrigger, start]);
+
+  return (
+    <Tag
+      ref={ref}
+      className={`text-reveal${className ? ` ${className}` : ""}`}
+    >
+      {children}
+    </Tag>
+  );
+}

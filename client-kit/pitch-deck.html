@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitch Deck Template — VASK HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #06142B; --navy-900: #0A1B33; --navy-700: #1B3A63;
+      --accent: #FF5C35; --accent-600: #F04A24; --accent-soft: #FFE4DB; --accent-line: #FFC9B8;
+      --ivory: #F6F8FC; --ink: #0A1B33; --soft: #4E5F79; --line: #E3E9F2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: var(--ivory);
+      overflow: hidden; font-size: 16px;
+    }
+
+    /* ---------- Deck ---------- */
+    .deck { position: relative; height: 100vh; }
+    .slide {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(24px, 6vw, 80px); opacity: 0; visibility: hidden;
+      transform: translateX(40px); transition: opacity .35s ease, transform .35s ease, visibility .35s;
+    }
+    .slide.is-current { opacity: 1; visibility: visible; transform: none; }
+    .slide--ivory { background: var(--ivory); }
+    .slide--dark { background: var(--navy-900); color: #fff; }
+    .slide--dark h2, .slide--dark h3 { color: #fff; }
+    .inner { max-width: 980px; margin: 0 auto; width: 100%; }
+
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 22px; color: var(--navy-900); }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 18px; color: var(--navy-900); }
+    h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin: 0 0 6px; }
+    p { margin: 0 0 14px; line-height: 1.65; }
+    .sub { color: var(--soft); font-size: 1.08rem; max-width: 58ch; }
+    .accent { color: var(--accent); }
+
+    .eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; }
+    .card .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--accent); }
+    .card p { font-size: .92rem; color: var(--soft); margin: 6px 0 0; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; background: #fff; border-radius: 12px; overflow: hidden; }
+    th { text-align: left; font-family: 'Space Grotesk', sans-serif; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); padding: 14px 16px; background: var(--ivory); border-bottom: 2px solid var(--line); }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    tr.total td { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--navy-900); border-bottom: 0; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 20px 20px; }
+    .step b { font-family: 'Space Grotesk', sans-serif; color: var(--navy-900); font-size: 1.02rem; }
+    .step .d { font-size: .82rem; font-weight: 700; color: var(--accent); display: block; margin-bottom: 8px; letter-spacing: .06em; text-transform: uppercase; }
+    .step p { font-size: .9rem; color: var(--soft); margin-top: 8px; }
+
+    .ph { color: #2A3B57; }
+    .slide--dark .ph { color: #fff; }
+    .ph::before, .ph::after { font-weight: 300; color: var(--accent); }
+    .ph::before { content: "["; }
+    .ph::after { content: "]"; }
+
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-block; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .98rem; padding: 14px 26px; border-radius: 10px; border: 2px solid transparent; }
+    .btn--accent { background: var(--accent); color: #fff; }
+    .btn--ghost { border-color: rgba(255,255,255,.4); color: #fff; }
+    .slide--ivory .btn--ghost { border-color: var(--navy-900); color: var(--navy-900); }
+
+    .logo-mark { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: .01em; }
+    .logo-mark .v { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 1rem; }
+    .deck-foot {
+      position: fixed; left: 0; right: 0; bottom: 18px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(18px, 4vw, 48px); pointer-events: none;
+    }
+    .progress { flex: 1; max-width: 220px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin: 0 18px; }
+    .progress i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .3s ease; }
+    .count { font-family: 'Space Grotesk', sans-serif; font-size: .85rem; color: var(--soft); }
+    .controls { display: flex; gap: 8px; pointer-events: auto; }
+    .ctl { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; color: var(--navy-900); font-size: 1.1rem; display: grid; place-items: center; }
+    .ctl:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hint { position: fixed; right: 20px; bottom: 76px; font-size: .78rem; color: var(--soft); background: #fff; border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; z-index: 20; box-shadow: 0 4px 14px rgba(10,27,51,.08); }
+
+    /* ---------- Print ---------- */
+    @media print {
+      body { overflow: visible; background: #fff; }
+      .deck { height: auto; }
+      .slide { position: relative; inset: auto; visibility: visible; opacity: 1; transform: none; width: 100%; height: 100vh; page-break-after: always; overflow: hidden; }
+      .deck-foot, .hint { display: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      @page { size: 16:9; margin: 0; }
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-4, .steps { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .slide { justify-content: flex-start; padding-top: clamp(60px, 12vh, 90px); overflow-y: auto; }
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ============ 01 · Cover ============ -->
+  <section class="slide slide--dark is-current">
+    <div class="inner">
+      <div class="logo-mark"><span class="v">V</span> VASK <span class="accent" style="font-weight:400">/</span> <span style="font-weight:400">HUB</span></div>
+      <h1 style="margin-top:60px">Growing <span class="ph">[Client Business]</span> <br>online, fast.</h1>
+      <p class="sub" style="color:#AAB8CC;max-width:46ch">A digital presence proposal prepared for the team at <span class="ph">[Business Name]</span>, <span class="ph">[City]</span>.</p>
+      <div class="cta-row">
+        <span class="btn--accent btn">Prepared by VASK HUB</span>
+        <span class="btn btn--ghost">Month YYYY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · Who we are pitching ============ -->
+  <section class="slide slide--ivory">
+    <div class="inner">
+      <span class="eyebrow">01 / The business</span>
+      <h2><span class="ph">[Business Name]</span> today</h2>
+      <p class="sub"><span class="ph">[Business Name]</span> is a <span class="ph">[tuition centre / clinic / salon / restaurant]</span> serving customers in <span class="ph">[area]</span>.</p>
+      <div class="grid-2" style="margin-top:34px">
+        <div class="card">
+          <span class="num">What's working</span>
+          <p>&bull; A loyal, local customer base<br>&bull; Word-of-mouth referrals<br>&bull; <span class="ph">[One more strength]</span></p>
+        </div>
+        <div class="card">
+          <span class="num">What's missing</span>
+          <p>&bull; Hard to be found online<br>&bull; No professional website<br>&bull; <span class="ph">[One more gap]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · The problem ============ -->
+  <section class="slide slide--ivory">
+    <div class="inner">
+      <span class="eyebrow">02 / The opportunity</span>
+      <h2>Customers search online first.<br><span class="accent">Without you there, they find someone else.</span></h2>
+      <p class="sub">Every week, people in <span class="ph">[City]</span> search for services like yours. Most will pick whichever business looks professional, reachable, and trustworthy online.</p>
+      <div class="grid-3" style="margin-top:36px">
+        <div class="card"><span class="num">1&nbsp;website</span><p>A professional site is today's storefront — open 24/7, even when you're not.</p></div>
+        <div class="card"><span class="num">1&nbsp;profile</span><p>An optimised Google &amp; Instagram presence puts you in front of nearby customers.</p></div>
+        <div class="card"><span class="num">1&nbsp;click</span><p>An enquiry button turns a looker into a customer in one tap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · The solution ============ -->
+  <section class="slide slide--ivory">
+    <div class="inner">
+      <span class="eyebrow">03 / The solution</span>
+      <h2>Everything to get <span class="ph">the business</span> online, <span class="accent">in one package.</span></h2>
+      <div class="grid-4" style="margin-top:36px">
+        <div class="card"><span class="num">Website</span><p>Responsive site with map, enquiry form &amp; SEO.</p></div>
+        <div class="card"><span class="num">Instagram</span><p>Profile setup + content plan + [4–8] ready-to-post creatives.</p></div>
+        <div class="card"><span class="num">Google</span><p>Business Profile optimised so locals find you first.</p></div>
+        <div class="card"><span class="num">Extras</span><p>Digital visiting card + promotional creative.</p></div>
+      </div>
+      <p class="sub" style="margin-top:28px">One team handles design, content, and build — so there's a single point of contact from scope to launch.</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 · What's delivered ============ -->
+  <section class="slide slide--ivory">
+    <div class="inner">
+      <span class="eyebrow">04 / Deliverables</span>
+      <h2>What <span class="ph">[Business Name]</span> receives</h2>
+      <div class="grid-2" style="margin-top:32px">
+        <div class="card">
+          <span class="num">01 · Website</span>
+          <p>&bull; Mobile-first design<br>&bull; Enquiry &amp; contact button<br>&bull; Contact form &amp; Google Maps<br>&bull; Basic SEO</p>
+        </div>
+        <div class="card">
+          <span class="num">02 · Digital presence</span>
+          <p>&bull; Instagram profile &amp; highlights<br>&bull; Google Business Profile<br>&bull; [4–8] creatives &amp; captions<br>&bull; Digital visiting card</p>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:22px;font-size:.95rem">Adjust the checklist for each client — add pages, brochures, ID cards, or documentation as needed.</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 · Investment ============ -->
+  <section class="slide slide--ivory">
+    <div class="inner">
+      <span class="eyebrow">05 / Investment</span>
+      <h2>A clear, affordable price</h2>
+      <table style="margin-top:24px">
+        <thead><tr><th>Item</th><th style="text-align:right">Investment</th></tr></thead>
+        <tbody>
+          <tr><td>Website development</td><td style="text-align:right">₹ <span class="ph">0,000</span></td></tr>
+          <tr><td>Digital marketing pack (setup + creatives)</td><td style="text-align:right">₹ <span class="ph">0,000</span></td></tr>
+          <tr><td>Google Business Profile &amp; extras</td><td style="text-align:right">₹ <span class="ph">0,000</span></td></tr>
+          <tr class="total"><td>Total</td><td style="text-align:right">₹ <span class="ph">0,000</span></td></tr>
+        </tbody>
+      </table>
+      <p class="sub" style="margin-top:18px;font-size:.98rem">[50%] to begin, [50%] on delivery. No hidden charges.</p>
+    </div>
+  </section>
+
+  <!-- ============ 07 · Timeline ============ -->
+  <section class="slide slide--ivory">
+    <div class="inner">
+      <span class="eyebrow">06 / Timeline</span>
+      <h2>From hello to live in <span class="accent">[X] days</span></h2>
+      <div class="steps" style="margin-top:34px">
+        <div class="step"><span class="d">Day 1</span><b>Kickoff</b><p>We collect details, photos, and preferences over a quick email / call.</p></div>
+        <div class="step"><span class="d">Days 2–4</span><b>Design &amp; build</b><p>Team designs &amp; writes. You receive a first version to review.</p></div>
+        <div class="step"><span class="d">Days 5–7</span><b>Launch</b><p>Revisions applied, everything goes live, all accounts handed over.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 · Why VASK HUB ============ -->
+  <section class="slide slide--ivory">
+    <div class="inner">
+      <span class="eyebrow">07 / Why work with us</span>
+      <h2>Built for businesses like <span class="ph">yours</span></h2>
+      <div class="grid-4" style="margin-top:34px">
+        <div class="card"><span class="num">Fast</span><p>Most projects delivered within a week.</p></div>
+        <div class="card"><span class="num">Affordable</span><p>Transparent pricing made for small businesses.</p></div>
+        <div class="card"><span class="num">One team</span><p>Design, content &amp; tech — no vendor juggling.</p></div>
+        <div class="card"><span class="num">Local</span><p>Built for how local businesses really operate.</p></div>
+      </div>
+      <p class="sub" style="margin-top:28px">You keep the keys: accounts, files, and domain — all yours at the end.</p>
+    </div>
+  </section>
+
+  <!-- ============ 09 · Next steps ============ -->
+  <section class="slide slide--ivory">
+    <div class="inner">
+      <span class="eyebrow">08 / Next steps</span>
+      <h2>Let's do this</h2>
+      <div class="grid-3" style="margin-top:30px">
+        <div class="card"><span class="num">1</span><p>Say yes — reply by email.</p></div>
+        <div class="card"><span class="num">2</span><p>Pay [50%] to kick off — we book your build slot.</p></div>
+        <div class="card"><span class="num">3</span><p>Review the first version &amp; go live within the week.</p></div>
+      </div>
+      <div class="cta-row">
+        <span class="btn btn--accent">Email: vaskhubofficial@gmail.com</span>
+        <span class="btn btn--ghost">vaskhubofficial@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 · Thank you ============ -->
+  <section class="slide slide--dark">
+    <div class="inner" style="text-align:center">
+      <div class="logo-mark" style="justify-content:center;color:#fff"><span class="v">V</span> VASK HUB</div>
+      <h1 style="margin-top:40px;text-align:center">Thank you.</h1>
+      <p class="sub" style="margin:0 auto 8px;max-width:40ch;color:#AAB8CC">We'd love to build this together. When you're ready, we're one message away.</p>
+      <p style="color:#7d8da6">Prepared by Akshaya · Rishi — VASK HUB PRIVATE LIMITED</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- Bottom bar -->
+<div class="deck-foot">
+  <span class="logo-mark" style="font-size:.9rem;color:var(--navy-900)"><span class="v" style="width:26px;height:26px;font-size:.8rem">V</span> VASK HUB</span>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="controls">
+    <button class="ctl" id="prev" aria-label="Previous slide">←</button>
+    <span class="count" id="count">1 / 10</span>
+    <button class="ctl" id="next" aria-label="Next slide">→</button>
+  </div>
+</div>
+<span class="hint">Use ← → keys to navigate · Print for slides</span>
+
+<script>
+  (function () {
+    var slides = [].slice.call(document.querySelectorAll(".slide"));
+    var bar = document.getElementById("bar");
+    var count = document.getElementById("count");
+    var current = 0;
+
+    function go(i) {
+      current = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach(function (s, idx) {
+        s.classList.toggle("is-current", idx === current);
+      });
+      setTimeout(function () {
+        bar.style.width = ((current + 1) / slides.length * 100) + "%";
+      }, 60);
+      count.textContent = (current + 1) + " / " + slides.length;
+    }
+
+    document.getElementById("next").addEventListener("click", function () { go(current + 1); });
+    document.getElementById("prev").addEventListener("click", function () { go(current - 1); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(current + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(current - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); }
+      else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+    });
+
+    /* Swipe on touch */
+    var x = null;
+    document.addEventListener("touchstart", function (e) { x = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener("touchend", function (e) {
+      if (x === null) return;
+      var dx = e.changedTouches[0].clientX - x;
+      if (Math.abs(dx) > 48) go(current + (dx < 0 ? 1 : -1));
+      x = null;
+    }, { passive: true });
+
+    go(0);
+  })();
+</script>
+</body>
+</html>

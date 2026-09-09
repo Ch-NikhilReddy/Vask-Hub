@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Proposal Template — VASK HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0A1B33;
+      --accent: #FF5C35;
+      --ink: #16233B;
+      --soft: #5B6B85;
+      --line: #E3E9F2;
+      --page: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: #E9EDF4; line-height: 1.6; font-size: 15px; }
+
+    .paper {
+      width: min(820px, 100%); margin: 32px auto; background: var(--page);
+      border-radius: 4px; box-shadow: 0 20px 60px rgba(10,27,51,.16); overflow: hidden;
+    }
+    .paper-inner { padding: 56px 60px 40px; }
+
+    /* Cover */
+    .cover { background: var(--navy); color: #fff; padding: 72px 60px; }
+    .cover .brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+    .cover .brand span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); font-size: .95rem; }
+    .cover h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.12; margin: 46px 0 8px; letter-spacing: -.02em; }
+    .cover p { color: #AAB8CC; margin: 0; }
+    .cover .label { display: inline-block; margin-top: 34px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #FFB39A; font-weight: 600; border: 1px solid rgba(255,92,53,.5); padding: 7px 14px; border-radius: 999px; }
+    .cover .meta { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; font-size: .82rem; }
+    .cover .meta b { display: block; color: #fff; font-weight: 600; font-size: .88rem; margin-bottom: 2px; }
+
+    /* Sections */
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; color: var(--navy); letter-spacing: -.01em; display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+    h2 .n { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 9px; background: #FFE4DB; color: var(--accent); font-size: .95rem; }
+    .sec { margin-top: 40px; }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--soft); font-size: .92rem; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .92rem; }
+    th { text-align: left; font-family: 'Space Grotesk', sans-serif; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); padding: 10px 12px; border-bottom: 2px solid var(--navy); }
+    td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr.total td { border-top: 2px solid var(--navy); border-bottom: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--navy); font-size: 1.02rem; }
+    .sum { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--navy); }
+
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    li { margin-bottom: 6px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: .78rem; font-weight: 600; background: #EFF3FA; border: 1px solid var(--line); color: var(--navy); padding: 5px 12px; border-radius: 999px; }
+
+    .note { background: #FFF7F3; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 0 10px 10px 0; font-size: .92rem; margin: 18px 0 0; }
+
+    /* Signature */
+    .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 46px; }
+    .sign .box b { display: block; font-family: 'Space Grotesk', sans-serif; color: var(--navy); font-size: .98rem; margin-bottom: 26px; }
+    .sign .line { border-top: 1.5px solid #C9D3E2; padding-top: 8px; font-size: .82rem; color: var(--soft); }
+
+    .foot { margin-top: 50px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .78rem; color: var(--soft); }
+
+    @media print {
+      @page { size: A4; margin: 16mm 14mm; }
+      body { background: #fff; }
+      .paper { width: auto; margin: 0; box-shadow: none; border-radius: 0; }
+      .paper-inner { padding: 0 0 8mm; }
+      .cover { padding: 6mm 0 34px; }
+    }
+    @media (max-width: 640px) {
+      .paper-inner { padding: 40px 26px; }
+      .cover { padding: 52px 26px; }
+      .sign { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="paper">
+  <div class="cover">
+    <div class="brand"><span>V</span> VASK <b style="color:#FF5C35">HUB</b></div>
+    <h1>Business Proposal for <br>[Client / Business Name]</h1>
+    <p>Digital services scope &amp; investment summary</p>
+    <span class="label">Prepared by VASK HUB PRIVATE LIMITED</span>
+    <div class="meta">
+      <div><b>Proposal no.</b> VH-[2026-000]</div>
+      <div><b>Date</b> [DD Month YYYY]</div>
+      <div><b>Prepared for</b> [Client Name]</div>
+      <div><b>Delivered in</b> [X]–[Y] days</div>
+    </div>
+  </div>
+
+  <div class="paper-inner">
+
+    <div class="sec">
+      <h2><span class="n">1</span> Executive Summary</h2>
+      <p>[Client] is a [type of business, e.g. tuition centre / clinic / salon] serving customers in [area, city]. Today the business operates with <span class="muted">[little / no] online presence, which means</span> <span class="sum">new customers can't easily find it, trust it, or reach it.</span></p>
+      <p>VASK HUB proposes to build <span class="sum">[a professional website + Instagram setup + Google Business Profile]</span>, so [Client] can be found online, look professional, and convert enquiries into customers — delivered in <span class="sum">[X] days</span>.</p>
+      <div class="tags" style="margin-top:14px">
+        <span class="tag">Fast delivery</span><span class="tag">Transparent pricing</span><span class="tag">One team</span><span class="tag">Local understanding</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">2</span> About VASK HUB</h2>
+      <p class="muted">VASK HUB is a digital services company helping small and local businesses build a professional online presence — fast, affordable, and without the complexity. We handle websites, social media setup, branding essentials, and business documentation end to end.</p>
+      <ul>
+        <li><b>Most projects delivered within a week.</b></li>
+        <li><b>One team</b> for design, development, and content — no juggling vendors.</li>
+        <li><b>Transparent, affordable pricing</b> built for small businesses.</li>
+        <li>We build for <b>how local businesses actually operate</b>.</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">3</span> Services in Scope</h2>
+      <table>
+        <thead><tr><th>#</th><th>Deliverable</th><th>Notes</th><th style="text-align:right">Timeline</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td><b>Website</b> — responsive, mobile-first</td><td>Enquiry form, contact button, Google Maps, basic SEO</td><td style="text-align:right">[X] days</td></tr>
+          <tr><td>02</td><td><b>Instagram setup</b> — profile, bio, highlights</td><td>Content plan &amp; [4–8] post creatives</td><td style="text-align:right">[X] days</td></tr>
+          <tr><td>03</td><td><b>Google Business Profile</b> — optimisation</td><td>Hours, photos, categories, posts</td><td style="text-align:right">[X] days</td></tr>
+          <tr><td>04</td><td><b>Digital visiting card</b> + promotional creative</td><td>Print &amp; share-ready files</td><td style="text-align:right">[X] days</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:10px">Add or remove rows for your client's specific scope. Branding, ID cards, brochures, and documentation can be added as line items above.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">4</span> Investment</h2>
+      <p class="muted">A single, transparent price. No hidden add-ons.</p>
+      <table>
+        <thead><tr><th>Item</th><th style="text-align:right">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Website development</td><td style="text-align:right">₹ [0,000]</td></tr>
+          <tr><td>Digital marketing pack (setup + creatives)</td><td style="text-align:right">₹ [0,000]</td></tr>
+          <tr><td>Google Business Profile setup</td><td style="text-align:right">₹ [0,000]</td></tr>
+          <tr><td>Digital visiting card &amp; creative</td><td style="text-align:right">₹ [0,000]</td></tr>
+          <tr class="total"><td>Total investment</td><td style="text-align:right">₹ [0,000]</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>Payment terms:</b> [50%] to begin, [50%] on delivery. All prices shown are for the scope above; any additional pages, content, or revisions beyond the agreed scope are quoted separately and approved before work begins.</div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">5</span> Timeline &amp; Delivery</h2>
+      <p>[Project] will be delivered in —</p>
+      <ul>
+        <li><b>Day [1]:</b> Kickoff — we collect your business details, photos, and preferences.</li>
+        <li><b>Day [2–4]:</b> Design &amp; build — you receive a first version to review.</li>
+        <li><b>Day [5–7]:</b> Revisions &amp; launch — final edits, then everything goes live.</li>
+      </ul>
+      <p class="muted">You'll hold the keys at the end — accounts, files, and domain access, all handed over.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">6</span> What happens next</h2>
+      <p>To start, all we need is a <b>yes</b> and a quick email or call. We'll begin immediately and keep you updated at every step.</p>
+      <div class="note"><b>Questions?</b> Email VASK HUB at <b>vaskhubofficial@gmail.com</b> and we'll respond the same day.</div>
+    </div>
+
+    <div class="sign">
+      <div class="box">
+        <b>Accepted by (Client)</b>
+        <div class="line">Name · Signature · Date</div>
+      </div>
+      <div class="box">
+        <b>VASK HUB PRIVATE LIMITED</b>
+        <div class="line">Authorised Signatory · Date</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>© 2026 VASK HUB PRIVATE LIMITED · vaskhubofficial@gmail.com</span>
+      <span>Proposal VH-[2026-000]</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
