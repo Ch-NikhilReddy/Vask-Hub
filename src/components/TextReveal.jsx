@@ -34,12 +34,6 @@ export default function TextReveal({
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      el.classList.add("is-in");
-      return;
-    }
-
     const textContent = el.textContent;
     if (!textContent) return;
 

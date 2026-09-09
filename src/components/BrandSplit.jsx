@@ -23,9 +23,6 @@ export default function BrandSplit({
   const hubRef = useRef(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
     const vask = vaskRef.current;
     const hub = hubRef.current;
     if (!vask || !hub) return;

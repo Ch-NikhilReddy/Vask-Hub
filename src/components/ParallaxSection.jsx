@@ -29,9 +29,6 @@ export default function ParallaxSection({
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
     const tween = gsap.to(el, {
       y: speed,
       ease: "none",

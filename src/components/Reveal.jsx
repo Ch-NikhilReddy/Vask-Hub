@@ -12,8 +12,7 @@ export default function Reveal({ as: Tag = "div", children, className = "", dela
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       setShown(true);
       return;
     }

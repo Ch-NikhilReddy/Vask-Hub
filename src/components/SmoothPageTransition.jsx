@@ -17,13 +17,6 @@ export default function SmoothPageTransition({ children }) {
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      el.style.opacity = 1;
-      el.style.transform = "none";
-      return;
-    }
-
     gsap.fromTo(
       el,
       { opacity: 0, y: 24 },

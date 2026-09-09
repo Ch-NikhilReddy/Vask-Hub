@@ -36,9 +36,6 @@ export default function ScrollReveal({
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
     const targets = stagger ? gsap.utils.toArray(el.children) : el;
 
     gsap.set(targets, { y, x, scale, opacity: 0 });

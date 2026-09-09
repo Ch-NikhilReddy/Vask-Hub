@@ -32,20 +32,10 @@ export default function Header() {
     const overlay = overlayRef.current;
     if (!overlay) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     if (open) {
       overlay.style.visibility = "visible";
       // lock body scroll
       document.body.style.overflow = "hidden";
-
-      if (reduce) {
-        linkRefs.current.forEach((l) => {
-          l.style.transform = "none";
-          l.style.opacity = 1;
-        });
-        return;
-      }
 
       const tl = gsap.timeline();
       tl.fromTo(
@@ -67,10 +57,6 @@ export default function Header() {
       return () => tl.kill();
     } else {
       document.body.style.overflow = "";
-      if (reduce) {
-        overlay.style.visibility = "hidden";
-        return;
-      }
       const tl = gsap.timeline();
       tl.to(linkRefs.current, {
         y: 50,

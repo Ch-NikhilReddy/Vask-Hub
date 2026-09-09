@@ -16,9 +16,9 @@ export default function HeroWordmark() {
     const hub = hubRef.current;
     const rope = ropeRef.current;
     const ropePath = rope?.querySelector("path");
-    if (!stage || !vask || !hub || !rope || !ropePath) return undefined;
+    const tiePath = rope?.querySelector(".hero-wordmark-tie");
+    if (!stage || !vask || !hub || !rope || !ropePath || !tiePath) return undefined;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frameId;
     let startedAt = performance.now();
     let lastTime = startedAt;
@@ -62,11 +62,6 @@ export default function HeroWordmark() {
       rope.style.opacity = "0";
     };
 
-    if (reduce) {
-      settle();
-      return undefined;
-    }
-
     const renderRope = (elapsed, sway) => {
       const hubRect = hub.getBoundingClientRect();
       const anchorX = hubRect.left + hubRect.width / 2;
@@ -74,7 +69,13 @@ export default function HeroWordmark() {
       const controlX = anchorX + sway * 1.8;
       const controlY = Math.max(0, anchorY * 0.45);
       rope.style.opacity = elapsed < 4.9 ? "1" : "0";
-      ropePath.setAttribute("d", `M ${anchorX.toFixed(1)} 0 Q ${controlX.toFixed(1)} ${controlY.toFixed(1)} ${anchorX.toFixed(1)} ${anchorY.toFixed(1)}`);
+      ropePath.setAttribute("d", `M ${anchorX.toFixed(1)} 0 Q ${controlX.toFixed(1)} ${controlY.toFixed(1)} ${anchorX.toFixed(1)} ${(anchorY + 5).toFixed(1)}`);
+      tiePath.setAttribute(
+        "d",
+        `M ${(anchorX - 13).toFixed(1)} ${(anchorY + 3).toFixed(1)}
+         C ${(anchorX - 15).toFixed(1)} ${(anchorY + 15).toFixed(1)}, ${(anchorX - 7).toFixed(1)} ${(anchorY + 21).toFixed(1)}, ${anchorX.toFixed(1)} ${(anchorY + 13).toFixed(1)}
+         C ${(anchorX + 7).toFixed(1)} ${(anchorY + 21).toFixed(1)}, ${(anchorX + 15).toFixed(1)} ${(anchorY + 15).toFixed(1)}, ${(anchorX + 13).toFixed(1)} ${(anchorY + 3).toFixed(1)}`
+      );
       rope.style.setProperty("--rope-angle", `${clamp(sway * 0.12, -4, 4)}deg`);
     };
 
@@ -150,6 +151,7 @@ export default function HeroWordmark() {
     <div ref={stageRef} className="hero-wordmark-stage" aria-label="VASK HUB">
       <svg ref={ropeRef} className="hero-wordmark-rope" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
         <path />
+        <path className="hero-wordmark-tie" />
       </svg>
       <div className="hero-wordmark-line">
         <span ref={vaskRef} className="hero-word hero-word--vask">VASK</span>

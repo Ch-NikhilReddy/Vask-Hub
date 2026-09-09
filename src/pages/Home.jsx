@@ -35,9 +35,6 @@ function useCountUp(end, duration = 1.8, delay = 0) {
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { setVal(end); return; }
-
     const num = parseInt(end, 10);
     if (isNaN(num)) return;
 
@@ -95,9 +92,6 @@ export default function Home() {
     const glow = glowRef.current;
     if (!hero || !glow) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
     let rafId;
     const onMove = (e) => {
       const rect = hero.getBoundingClientRect();
@@ -120,9 +114,6 @@ export default function Home() {
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
 
     const lines = hero.querySelectorAll(".hero-line-inner");
     const eyebrow = hero.querySelector(".hero-eyebrow");
