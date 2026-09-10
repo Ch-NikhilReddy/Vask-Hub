@@ -125,6 +125,18 @@ export default function CylindricalCarousel({ children }) {
     root.addEventListener("pointermove", onPointerMove, { passive: true });
     root.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
+    // Horizontal wheel / trackpad swipe rotates the carousel directly.
+    // Only horizontal deltas are consumed so vertical page scroll passes through.
+    let wheelTarget = 0;
+    const WHEEL_SENSITIVITY = 0.35;
+    const onWheel = (event) => {
+      const delta = event.deltaX;
+      if (!Math.abs(delta)) return;
+      // Negative deltaX means scrolling left (previous card).
+      wheelTarget = Math.max(-totalRotation, Math.min(0, wheelTarget - delta * WHEEL_SENSITIVITY));
+    };
+    root.addEventListener("wheel", onWheel, { passive: true });
+
     // Spring-smoothed rotation. Always gently pulls toward the nearest
     // aligned rotation (a multiple of `step`), so a card always faces forward
     // when the user pauses scrolling. Runs every frame — no tween lifecycle
@@ -174,7 +186,7 @@ export default function CylindricalCarousel({ children }) {
       if (!st.isActive) return;
 
       cursorRotation += (cursorTarget - cursorRotation) * FOLLOW_LERP;
-      const targetRotation = proxy.r + cursorRotation;
+      const targetRotation = proxy.r + cursorRotation + wheelTarget;
       const isSettling = performance.now() - lastScrollAt > SNAP_DELAY && Math.abs(cursorTarget) < 0.01;
       const destination = isSettling
         ? Math.round(currentRotation / step) * step
@@ -209,6 +221,7 @@ export default function CylindricalCarousel({ children }) {
       scrub.kill();
       root.removeEventListener("pointermove", onPointerMove);
       root.removeEventListener("pointerleave", onPointerLeave);
+      root.removeEventListener("wheel", onWheel);
       mqMobile.removeEventListener("change", mqListener);
     };
   }, [count]);
